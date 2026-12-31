@@ -14,7 +14,7 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · 한국어 · <a href="README.es.md">Español</a></p>
 
-<p align="center"><a href="#빠른-시작">빠른 시작</a> · <a href="#캡처에서-스토어-이미지까지">워크플로</a> · <a href="#언어와-글꼴">언어</a> · <a href="#함께-개선하기">기여하기</a></p>
+<p align="center"><strong><a href="https://apify.com/nimoteshot/apify-nimoteshot">Apify에서 실행</a></strong> · <a href="#빠른-시작">빠른 시작</a> · <a href="#캡처에서-스토어-이미지까지">워크플로</a> · <a href="#언어와-글꼴">언어</a> · <a href="#함께-개선하기">기여하기</a></p>
 
 <p align="center">
   <img src="web/assets/redefine_promotion.png" alt="영어와 중국어가 섞인 제목을 수정하면 옆의 스크린샷 미리 보기에 반영되는 NimoteShot 실시간 편집기" width="560" style="border: 1px solid var(--color-border-default); border-radius: 12px; box-shadow: 0 8px 24px rgba(140, 149, 159, 0.2);">
@@ -32,6 +32,12 @@
 소프트웨어는 무료 오픈 소스입니다. 클라우드 모델 API 사용료는 제공업체가 별도로 청구할 수 있습니다.
 
 ## 빠른 시작
+
+### Apify에서 실행
+
+Python 설치 없이 브라우저에서 App Store와 Google Play용 이미지를 생성할 수 있습니다. 요금은 결과 이미지 한 장당 미화 0.19달러입니다. [빠른 시작 및 API 안내](README.md#run-on-apify)
+
+### 로컬에서 실행
 
 **Python 3.11 이상**을 설치한 후 저장소를 복제합니다.
 

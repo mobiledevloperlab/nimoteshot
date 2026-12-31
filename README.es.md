@@ -14,7 +14,7 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · Español</p>
 
-<p align="center"><a href="#inicio-rápido">Inicio rápido</a> · <a href="#de-la-captura-a-la-imagen-de-tienda">Flujo</a> · <a href="#idiomas-y-fuentes">Idiomas</a> · <a href="#construyámoslo-juntos">Contribuir</a></p>
+<p align="center"><strong><a href="https://apify.com/nimoteshot/apify-nimoteshot">Ejecutar en Apify</a></strong> · <a href="#inicio-rápido">Inicio rápido</a> · <a href="#de-la-captura-a-la-imagen-de-tienda">Flujo</a> · <a href="#idiomas-y-fuentes">Idiomas</a> · <a href="#construyámoslo-juntos">Contribuir</a></p>
 
 <p align="center">
   <img src="web/assets/redefine_promotion.png" alt="Editor de NimoteShot con un título en inglés y chino y su vista previa de App Store actualizada al lado" width="560" style="border: 1px solid var(--color-border-default); border-radius: 12px; box-shadow: 0 8px 24px rgba(140, 149, 159, 0.2);">
@@ -32,6 +32,12 @@
 El software es gratuito y de código abierto. Los proveedores de modelos en la nube pueden cobrar por el uso de su API.
 
 ## Inicio rápido
+
+### Ejecutar en Apify
+
+Genera capturas para App Store y Google Play desde el navegador, sin instalar Python. Cada imagen entregada cuesta USD 0,19. [Guía de inicio y API](README.md#run-on-apify)
+
+### Ejecutar en local
 
 Instala **Python 3.11 o posterior** y clona el repositorio:
 

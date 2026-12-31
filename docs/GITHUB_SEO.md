@@ -1,26 +1,11 @@
 # GitHub repository metadata
 
-Use the following values in the repository's **About** settings. They describe
-only behavior implemented in this repository.
+The public [NimoteShot repository](https://github.com/mobiledevloperlab/nimoteshot) uses these values in its **About** settings.
 
-## Description
+| Setting | Value |
+| --- | --- |
+| Description | Open-source App Store and Google Play screenshot generator. Localize iPhone, iPad, and Android marketing screenshots in a local editor or on Apify. |
+| Website | [NimoteShot on Apify](https://apify.com/nimoteshot/apify-nimoteshot) |
+| Topics | `android-screenshots`, `ai-screenshot-generator`, `apify`, `app-screenshots`, `app-store`, `app-store-connect`, `app-store-optimization`, `app-store-screenshots`, `aso`, `developer-tools`, `google-play`, `google-play-screenshots`, `indie-hackers`, `ipad-screenshots`, `iphone-screenshots`, `localization`, `open-source`, `python`, `screenshot-generator` |
 
-```text
-Free, open-source AI screenshot generator for localized App Store and Google Play screenshots, with local rendering and export.
-```
-
-## Homepage
-
-```text
-https://github.com/mobiledevloperlab/nimoteshot
-```
-
-No public hosted product site is documented in this repository. The application
-itself runs on the local loopback address printed by the installer, so do not
-set that address as the GitHub Homepage.
-
-## Topics
-
-```text
-app-store-screenshots, google-play-screenshots, screenshot-generator, ai-screenshot-generator, app-store, google-play, app-store-connect, store-listing, localization, local-rendering, local-first, mobile-app, mobile-development, app-marketing, python, open-source
-```
+The repository README is the entry point for local installation and contributions. The Website link takes users to the hosted Actor for browser, API, and MCP runs.

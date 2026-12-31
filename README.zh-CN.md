@@ -4,17 +4,15 @@
 
 <h1 align="center">NimoteShot</h1>
 
-<p align="center"><strong>开源 AI 应用商店截图生成器</strong></p>
+<p align="center"><strong>开源 App Store 和 Google Play 截图生成器</strong></p>
 
-<p align="center">真实界面，文案可改，多语言截图在本地导出。</p>
-
-<p align="center">把自己的应用截图制作成适用于 <strong>App Store 和 Google Play</strong> 的上架素材。让视觉模型起草卖点，在实时编辑器中调整文案与布局，再导出 iPhone、iPad、Android 所需的图片。</p>
+<p align="center">把应用界面制作成 iPhone、iPad 和 Android 的多语言上架截图。可在 Apify 批量生成，也可在开源本地编辑器中细调文案与布局。</p>
 
 <p align="center"><code>Python 3.11+</code> · Linux / macOS / Windows · 17 种输出语言 · AGPLv3+</p>
 
 <p align="center"><a href="README.md">English</a> · 简体中文 · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a></p>
 
-<p align="center"><a href="#快速开始">快速开始</a> · <a href="#从真实界面到上架素材">查看效果</a> · <a href="#语言支持">语言支持</a> · <a href="#参与共建">参与共建</a></p>
+<p align="center"><strong><a href="https://apify.com/nimoteshot/apify-nimoteshot">在 Apify 上运行</a></strong> · <a href="#本地运行">本地运行</a> · <a href="#从真实界面到上架素材">查看效果</a> · <a href="#语言支持">语言支持</a> · <a href="#参与共建">参与共建</a></p>
 
 <p align="center">
   <img src="web/assets/redefine_promotion.png" alt="NimoteShot 实时截图编辑器：在标题中编辑中英混排文字，旁边同步显示 App Store 截图预览" width="560" style="border: 1px solid var(--color-border-default); border-radius: 12px; box-shadow: 0 8px 24px rgba(140, 149, 159, 0.2);">
@@ -22,16 +20,41 @@
 
 <p align="center"><em>直接在结果旁修改标题、副标题和布局，只重新渲染受影响的预览，无需再次调用 AI。</em></p>
 
-## 为什么使用 NimoteShot？
-
-- **从你的真实产品开始。** 上传 PNG、JPEG、WebP 界面截图，模型依据可见功能起草文案，使用原始界面制作宣传图。
-- **生成后仍能自由调整。** 文案、模板、品牌色和顺序均可编辑。自动预览，失败可重试，确认效果后再导出。
-- **一次准备多个市场和设备。** 可选 17 种语言版本及六组设备／方向组合；内置字体支持中英混排和常见文字体系。
-- **按自己的方式使用。** 网页和 CLI 共用流程。手动设计无需密钥，AI 分析可选云端或本地视觉模型，渲染和 ZIP 打包在本地完成。
-
-NimoteShot 是免费、开源的软件；云端模型服务商可能单独收取 API 费用。
-
 ## 快速开始
+
+### 在 Apify 上运行
+
+打开浏览器即可生成应用商店截图，也可以通过 REST API 或 MCP 批量处理，无需克隆仓库或安装 Python。
+
+1. 登录 Apify 并打开 [NimoteShot 控制台](https://console.apify.com/actors/5Y7xFmgoMM61gOeSP/input)。保留内置 **Daymark** 示例并留空截图字段，选择 **iOS**、**English (en-US)**、**Manual** 文案、**PNG** 和 **Include ZIP**。
+2. 将 **Maximum images** 设为 **1**，在运行选项中将 **Maximum charge** 设为 **0.19 美元**，然后点击 **Start**。
+3. 运行成功后，在 **Output** 打开图片链接，或在 **Storage → Key-value store** 下载 `SCREENSHOTS.zip`。
+
+**使用自己的截图。** 选择 **Upload files from your computer**，启动后通过运行状态中的一次性链接上传最多 5 张 PNG 或 JPEG。也可直接填入公开 HTTPS 图片链接或已签名的 Apify 记录链接。若使用未经签名的私有 Apify 记录链接，请在 `sourceStores` 为对应的源存储授予只读权限。启动前可设置应用名称、设备规格、语言和文案。
+
+云端支持 iPhone（1320 × 2868）、iPad（2064 × 2752）和 Android（1080 × 1920）竖屏 PNG 或 JPEG，每次最多选择 4 种语言、生成 30 张。按 Apify 事件计费，**每张成功交付的图片 0.19 美元**。手动文案受账户可用额度和限制约束。AI 文案默认使用 DeepSeek Flash，需要付费 Apify 方案。[查看定价](https://apify.com/nimoteshot/apify-nimoteshot/pricing)
+
+<details>
+<summary>REST API 和 MCP 调用</summary>
+
+在环境变量 `APIFY_TOKEN` 中设置自己的 Apify API 令牌。以下命令启动一张示例图的任务，费用上限为 0.19 美元。
+
+```bash
+curl --fail-with-body --silent --show-error \
+  -X POST \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"useDemo":true,"platforms":["ios"],"languages":["en-US"],"copyMode":"manual","outputFormat":"png","includeZip":true,"maxImages":1}' \
+  "https://api.apify.com/v2/actors/nimoteshot~apify-nimoteshot/runs?maxTotalChargeUsd=0.19"
+```
+
+使用同一令牌轮询 `GET /v2/actor-runs/<RUN_ID>`，直到状态为 `SUCCEEDED`。通过 `GET /v2/datasets/<defaultDatasetId>/items` 获取图片链接，或通过 `GET /v2/key-value-stores/<defaultKeyValueStoreId>/records/SCREENSHOTS.zip` 下载 ZIP。在 [Apify MCP](https://mcp.apify.com) 中调用 `nimoteshot/apify-nimoteshot`，沿用同一份 JSON 输入，并将 `callOptions.maxTotalChargeUsd` 设为 `0.19`。
+
+[Actor 使用说明](https://apify.com/nimoteshot/apify-nimoteshot) · [预设任务](https://apify.com/nimoteshot/apify-nimoteshot/examples) · [NimoteShot Agent 技能](https://github.com/mobiledevloperlab/nimoteshot-skills)
+
+</details>
+
+### 本地运行
 
 安装 **Python 3.11 或更新版本**，然后克隆项目：
 
@@ -74,6 +97,15 @@ python scripts/nimoteshot.py web
 端口被占用时，程序会验证是否为本项目的旧服务。已验证且空闲的服务会正常退出并重启；有任务的服务、其他程序和不支持验证的旧版本会保留，新服务自动换用本地空闲端口，不会强杀进程。
 
 </details>
+
+## 为什么使用 NimoteShot？
+
+- **从你的真实产品开始。** 上传 PNG、JPEG、WebP 界面截图，模型依据可见功能起草文案，使用原始界面制作宣传图。
+- **生成后仍能自由调整。** 文案、模板、品牌色和顺序均可编辑。自动预览，失败可重试，确认效果后再导出。
+- **一次准备多个市场和设备。** 可选 17 种语言版本及六组设备／方向组合；内置字体支持中英混排和常见文字体系。
+- **按自己的方式使用。** 网页和 CLI 共用流程。手动设计无需密钥，AI 分析可选云端或本地视觉模型，渲染和 ZIP 打包在本地完成。
+
+NimoteShot 是免费、开源的软件；云端模型服务商可能单独收取 API 费用。
 
 ## 从真实界面到上架素材
 

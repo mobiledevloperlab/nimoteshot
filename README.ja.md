@@ -14,7 +14,7 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · 日本語 · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a></p>
 
-<p align="center"><a href="#クイックスタート">クイックスタート</a> · <a href="#画面からストア素材へ">ワークフロー</a> · <a href="#言語とフォント">言語</a> · <a href="#一緒に改善する">コントリビュート</a></p>
+<p align="center"><strong><a href="https://apify.com/nimoteshot/apify-nimoteshot">Apify で実行</a></strong> · <a href="#クイックスタート">クイックスタート</a> · <a href="#画面からストア素材へ">ワークフロー</a> · <a href="#言語とフォント">言語</a> · <a href="#一緒に改善する">コントリビュート</a></p>
 
 <p align="center">
   <img src="web/assets/redefine_promotion.png" alt="英語と中国語を混在させたタイトルと、その変更を反映する NimoteShot のライブプレビュー" width="560" style="border: 1px solid var(--color-border-default); border-radius: 12px; box-shadow: 0 8px 24px rgba(140, 149, 159, 0.2);">
@@ -32,6 +32,12 @@
 ソフトウェアは無料・オープンソースです。クラウドモデルの API 利用には、別途料金が発生する場合があります。
 
 ## クイックスタート
+
+### Apify で実行
+
+Python をインストールせず、ブラウザーで App Store と Google Play 向けの画像を生成できます。料金は納品画像 1 枚あたり 0.19 米ドルです。 [クイックスタートと API](README.md#run-on-apify)
+
+### ローカルで実行
 
 **Python 3.11 以降**をインストールし、リポジトリをクローンします。
 

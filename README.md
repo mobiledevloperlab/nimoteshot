@@ -4,17 +4,15 @@
 
 <h1 align="center">NimoteShot</h1>
 
-<p align="center"><strong>AI App Store Screenshot Generator</strong></p>
+<p align="center"><strong>App Store &amp; Google Play Screenshot Generator</strong></p>
 
-<p align="center">Real app screens. Editable copy. Local PNG exports.</p>
-
-<p align="center">Create localized <strong>App Store and Google Play screenshots</strong> from your own captures. Draft the story with a vision model, refine it in a live editor, then export for iPhone, iPad and Android.</p>
+<p align="center">Turn app captures into localized marketing screenshots for iPhone, iPad and Android. Generate batches on Apify or refine your copy and layouts in the open-source local editor.</p>
 
 <p align="center"><code>Python 3.11+</code> · Linux / macOS / Windows · 17 output languages · AGPLv3+</p>
 
 <p align="center">English · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.es.md">Español</a></p>
 
-<p align="center"><a href="#quick-start">Get started</a> · <a href="#from-capture-to-store-artwork">See the workflow</a> · <a href="#languages">Languages</a> · <a href="#build-with-us">Contribute</a></p>
+<p align="center"><strong><a href="https://apify.com/nimoteshot/apify-nimoteshot">Run on Apify</a></strong> · <a href="#run-locally">Run locally</a> · <a href="#from-capture-to-store-artwork">See the workflow</a> · <a href="#languages">Languages</a> · <a href="#build-with-us">Contribute</a></p>
 
 <p align="center">
   <img src="web/assets/redefine_promotion.png" alt="NimoteShot live screenshot editor showing mixed English and Chinese title edits beside the rendered App Store preview" width="560" style="border: 1px solid var(--color-border-default); border-radius: 12px; box-shadow: 0 8px 24px rgba(140, 149, 159, 0.2);">
@@ -22,16 +20,41 @@
 
 <p align="center"><em>Edit the title, subtitle or layout beside the result. Changes update the affected previews locally, without another AI call.</em></p>
 
-## Why use NimoteShot?
-
-- **Start with your actual product.** Upload real PNG, JPEG or WebP captures. The model drafts copy from visible features; your source screens become the artwork.
-- **Keep control after generation.** Edit text, templates, color and order. Preview changes automatically, retry a failed preview, and export when the result is ready.
-- **Prepare more than one listing.** Choose from 17 language versions and six device/orientation groups. Mixed Chinese/English input and common writing systems use bundled fonts.
-- **Use it your way.** Work in the browser or CLI. Manual design needs no API key; AI analysis supports cloud and local vision providers. Rendering and ZIP packaging run locally.
-
-NimoteShot is free, open-source software. Cloud model providers may charge separately for API usage.
-
 ## Quick start
+
+### Run on Apify
+
+Use the hosted Actor to generate store screenshots in your browser or automate batches via REST or MCP. An Apify account is all you need to start in the browser.
+
+1. Sign in and open [NimoteShot in Apify Console](https://console.apify.com/actors/5Y7xFmgoMM61gOeSP/input). Keep the bundled **Daymark** demo enabled and leave the screenshot fields empty. Select **iOS**, **English (en-US)**, **Manual** copy, **PNG**, and **Include ZIP**.
+2. Set **Maximum images** to **1** and **Maximum charge** to **USD 0.19** in the run options, then click **Start**.
+3. When the run succeeds, open **Output** for the image link, or download `SCREENSHOTS.zip` from **Storage → Key-value store**.
+
+**Use your own screenshots.** Select **Upload files from your computer**, start the run, then use the one-time link in the run status to upload up to five PNG or JPEG captures. You can also paste public HTTPS image URLs or signed Apify record URLs. For unsigned private Apify record URLs, grant **Read** access to the source store under `sourceStores`. Set your app name, device preset, languages, and copy before starting.
+
+The Actor exports iPhone (1320 × 2868), iPad (2064 × 2752), and Android (1080 × 1920) portrait images in PNG or JPEG. Choose up to four locales and generate up to 30 images per run. Each delivered image costs **USD 0.19** under Apify pay-per-event pricing. Manual copy works within available Apify credits and limits. AI copy uses DeepSeek Flash by default and requires a paid Apify plan. [Pricing](https://apify.com/nimoteshot/apify-nimoteshot/pricing)
+
+<details>
+<summary>REST API and MCP</summary>
+
+Set `APIFY_TOKEN` in your environment using your Apify API token. Start a one-image demo run with a USD 0.19 cap.
+
+```bash
+curl --fail-with-body --silent --show-error \
+  -X POST \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"useDemo":true,"platforms":["ios"],"languages":["en-US"],"copyMode":"manual","outputFormat":"png","includeZip":true,"maxImages":1}' \
+  "https://api.apify.com/v2/actors/nimoteshot~apify-nimoteshot/runs?maxTotalChargeUsd=0.19"
+```
+
+Poll `GET /v2/actor-runs/<RUN_ID>` with the same token until the status is `SUCCEEDED`. Read `GET /v2/datasets/<defaultDatasetId>/items` for image links or download `GET /v2/key-value-stores/<defaultKeyValueStoreId>/records/SCREENSHOTS.zip`. In [Apify MCP](https://mcp.apify.com), call `nimoteshot/apify-nimoteshot` with the same JSON input and set `callOptions.maxTotalChargeUsd` to `0.19`.
+
+[Actor documentation](https://apify.com/nimoteshot/apify-nimoteshot) · [Ready-to-run tasks](https://apify.com/nimoteshot/apify-nimoteshot/examples) · [NimoteShot agent skill](https://github.com/mobiledevloperlab/nimoteshot-skills)
+
+</details>
+
+### Run locally
 
 Install **Python 3.11 or newer**, then clone the repository:
 
@@ -74,6 +97,15 @@ After updating the repository, reinstall the requirements and restart the studio
 If the port is occupied, a verified idle studio from this checkout is shut down normally and replaced. Active tasks, other programs and older instances without verification stay running; the new studio selects a free local port. No process is force-killed.
 
 </details>
+
+## Why use NimoteShot?
+
+- **Start with your actual product.** Upload real PNG, JPEG or WebP captures. The model drafts copy from visible features; your source screens become the artwork.
+- **Keep control after generation.** Edit text, templates, color and order. Preview changes automatically, retry a failed preview, and export when the result is ready.
+- **Prepare more than one listing.** Choose from 17 language versions and six device/orientation groups. Mixed Chinese/English input and common writing systems use bundled fonts.
+- **Use it your way.** Work in the browser or CLI. Manual design needs no API key; AI analysis supports cloud and local vision providers. Rendering and ZIP packaging run locally.
+
+NimoteShot is free, open-source software. Cloud model providers may charge separately for API usage.
 
 ## From capture to store artwork
 
